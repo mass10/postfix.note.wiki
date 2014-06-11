@@ -15,7 +15,7 @@
 
 ###注意
 
-メール送信機能の確認などのためにテスト用のサーバーを立てることを想定した手順です。企業内 MTA としての利用には堪えませんのでご注意ください。(具体的には、例えば SMTP 認証の設定、リレーの制限などが必要になります。)
+メール送信機能の確認などのためにテスト用のサーバーを立てることを想定した手順です。企業内 MTA としての利用には堪えませんのでご注意ください。(具体的には、例えば SMTP 認証の設定、SMTPS の設定、リレーの制限などが必要になります。)
 
 ###インストール
 
@@ -61,15 +61,17 @@
 
 ###netfilter でポート 25 を解放
 
-    # vim /etc/sysconfig/iptables
+現在のフィルタリングの状況を確認します。
 
-下記の行を追加。位置は REJECT の上。
+    # iptables --list -nvx --line-numbers
 
-    -A INPUT -p tcp -m tcp --dport 25 -j ACCEPT
+位置を指定して新しいルールを挿入します。位置は REJECT の上です。
 
-再起動。
+    # iptables --insert INPUT 位置 --protocol tcp --destination-port 25 --jump ACCEPT
 
-    # service iptables restart
+永続化
+
+    # service iptables save
     
 ###起動
 
