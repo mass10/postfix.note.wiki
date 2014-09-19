@@ -74,7 +74,7 @@ smtpd_banner = $myhostname ESMTP (unknown)
 現在のフィルタリングの状況を確認します。
 
 ```
-# iptables --list -nvx --line-numbers
+# service iptables status
 ```
 
 位置を指定して新しいルールを挿入します。位置は REJECT の上です。
