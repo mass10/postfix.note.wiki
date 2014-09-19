@@ -89,8 +89,6 @@ smtpd_banner = $myhostname ESMTP (unknown)
 # chkconfig postfix on
 ```
 
-> postfix         0:off   1:off   2:on    3:on    4:on    5:on    6:off
-
 
 
 
