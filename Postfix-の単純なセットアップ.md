@@ -71,21 +71,9 @@ smtpd_banner = $myhostname ESMTP (unknown)
 
 ###netfilter でポート 25 を解放
 
-現在のフィルタリングの状況を確認します。
-
 ```
 # service iptables status
-```
-
-位置を指定して新しいルールを挿入します。位置は REJECT の上です。
-
-```
 # iptables --insert INPUT 位置 --protocol tcp --destination-port 25 --jump ACCEPT
-```
-
-永続化
-
-```
 # service iptables save
 ```
     
