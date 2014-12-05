@@ -8,3 +8,8 @@
 
 パッケージの名前を忘れたときは `yum search postfix` すればでてくる。
 
+分析は
+
+```
+# pflogsumm /var/log/maillog
+```
