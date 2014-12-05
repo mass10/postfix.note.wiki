@@ -13,3 +13,10 @@
 ```
 # pflogsumm /var/log/maillog
 ```
+
+##注意
+
+Postfix の運用を始める場合、最初に入れておくこと。パッケージが postfix に依存しているとマークされているため、`yum` を打つと最新の Postfix を連れてこようとしてしまう。
+
+
+
